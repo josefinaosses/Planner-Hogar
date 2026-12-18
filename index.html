@@ -12,13 +12,11 @@
       background-color: #faf7f2;
       color: #2d5a4c;
     }
-    /* Títulos y subtítulos: Times New Roman en negrita y cursiva */
     h1, h2, h3, .font-titulo {
       font-family: 'Times New Roman', Times, serif;
       font-weight: 700;
       font-style: italic;
     }
-    /* Animación suave para el check */
     @keyframes popIn {
       0% { transform: scale(0.8); }
       50% { transform: scale(1.15); }
@@ -27,7 +25,6 @@
     .check-pop {
       animation: popIn 0.2s ease-out;
     }
-    /* Scroll horizontal suave en tablas móviles */
     .table-scroll::-webkit-scrollbar {
       height: 6px;
     }
@@ -41,12 +38,11 @@
     }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-[#ff66c4]/20 selection:text-[#2d5a4c]">
+<body class="min-h-screen antialiased selection:bg-emerald-100 selection:text-emerald-900">
 
-  <!-- Contenedor principal -->
   <div class="max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-8">
 
-    <!-- Encabezado cálido estilo planner -->
+    <!-- Encabezado -->
     <header class="bg-white rounded-3xl shadow-sm border border-[#e7e0d5] p-5 sm:p-7 mb-5">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
@@ -58,11 +54,10 @@
             Planner de Tareas del Hogar
           </h1>
           <p class="text-sm sm:text-base text-[#2d5a4c]/85 font-normal mt-1">
-            Hacé clic en cada tarea para tildarla o tacharla. <strong class="font-bold text-[#5170ff]">Todos ven el avance actualizado.</strong>
+            Hacé clic en cada tarea para tildarla o tacharla. <strong class="font-bold text-[#5170ff]">Tocá una persona para resaltar sus turnos y ver su progreso.</strong>
           </p>
         </div>
 
-        <!-- Acciones rápidas -->
         <div class="flex flex-wrap items-center gap-2">
           <button id="btn-hoy" type="button"
             class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#5170ff]/10 hover:bg-[#5170ff]/20 text-[#5170ff] border border-[#5170ff]/25 text-sm font-bold transition cursor-pointer">
@@ -82,13 +77,13 @@
         </div>
       </div>
 
-      <!-- Barra de progreso general -->
+      <!-- Progreso general -->
       <div class="mt-6 pt-5 border-t border-[#efeae0]">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
           <div class="flex items-center gap-2">
             <span class="text-sm font-bold text-[#2d5a4c]">Progreso de diciembre:</span>
-            <span id="estado-sync" class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-[#2d5a4c] border border-emerald-200">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#2d5a4c]"></span> Guardado local
+            <span id="estado-sync" class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">
+              <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span> Guardado local
             </span>
           </div>
           <span id="progreso-texto" class="text-sm font-bold text-[#5170ff]">0 / 0 tareas completadas (0%)</span>
@@ -97,12 +92,12 @@
           <div id="progreso-barra" class="h-full bg-[#5170ff] rounded-full transition-all duration-300" style="width: 0%"></div>
         </div>
 
-        <!-- Tarjetas resumen por persona (interactivas con barra de progreso integrada) -->
+        <!-- Tarjetas interactivas por persona con barra personal -->
         <div id="resumen-personas" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4"></div>
       </div>
     </header>
 
-    <!-- Barra de pestañas principales: Tareas del Hogar / Plan de Comidas -->
+    <!-- Pestañas principales -->
     <nav class="bg-white rounded-2xl shadow-sm border border-[#e7e0d5] p-1.5 mb-5 flex gap-2" aria-label="Secciones principales">
       <button id="tab-main-tareas" type="button" data-main-tab="tareas"
         class="main-tab flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm sm:text-base font-bold transition cursor-pointer bg-[#2d5a4c] text-white shadow-sm">
@@ -118,7 +113,6 @@
 
     <!-- SECCIÓN 1: TAREAS DEL HOGAR -->
     <div id="seccion-tareas">
-      <!-- Barra de filtros: Mes fijo Diciembre y Resaltar persona -->
       <section class="bg-white rounded-2xl shadow-sm border border-[#e7e0d5] p-3.5 sm:p-4 mb-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div class="inline-flex items-center px-4 py-2 rounded-lg text-sm font-bold bg-[#5170ff] text-white shadow-sm self-start lg:self-auto">
           Diciembre 2026
@@ -126,28 +120,17 @@
 
         <div class="flex flex-wrap items-center gap-1.5">
           <span class="text-xs font-bold text-[#2d5a4c] mr-1 uppercase tracking-wider">Resaltar:</span>
-          <button data-persona="Todas" class="btn-persona px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition cursor-pointer">
-            Todos
-          </button>
-          <button data-persona="Fernando" class="btn-persona px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition cursor-pointer">
-            Fernando
-          </button>
-          <button data-persona="Mariel" class="btn-persona px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition cursor-pointer">
-            Mariel
-          </button>
-          <button data-persona="Josefina" class="btn-persona px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition cursor-pointer">
-            Josefina
-          </button>
-          <button data-persona="Malena" class="btn-persona px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition cursor-pointer">
-            Malena
-          </button>
+          <button data-persona="Todas" class="btn-persona px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition cursor-pointer">Todos</button>
+          <button data-persona="Fernando" class="btn-persona px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition cursor-pointer">Fernando</button>
+          <button data-persona="Mariel" class="btn-persona px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition cursor-pointer">Mariel</button>
+          <button data-persona="Josefina" class="btn-persona px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition cursor-pointer">Josefina</button>
+          <button data-persona="Malena" class="btn-persona px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition cursor-pointer">Malena</button>
         </div>
       </section>
 
-      <!-- Contenedor de la tabla del cronograma -->
       <main id="contenedor-cronograma" class="space-y-6"></main>
 
-      <!-- Bloque desplegable de reglas rápidas de la casa -->
+      <!-- Reglas rápidas -->
       <section class="mt-6 bg-white rounded-2xl shadow-sm border border-[#e7e0d5] overflow-hidden">
         <button id="toggle-reglas" type="button" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[#faf7f2] transition cursor-pointer">
           <div class="flex items-center gap-2.5">
@@ -182,13 +165,13 @@
       <section class="bg-white rounded-3xl shadow-sm border border-[#e7e0d5] overflow-hidden">
         <div class="px-5 py-4 border-b border-[#efeae0] bg-[#fdfbf7] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h2 class="text-2xl text-[#2d5a4c]">Menú de Fin de Semana (3 días)</h2>
+            <h2 class="text-2xl text-[#2d5a4c]">Menú Semanal (7 días)</h2>
             <p class="text-xs sm:text-sm text-[#5170ff] font-bold mt-0.5">
-              Viernes, Sábado y Domingo · Editable · Para 4 personas
+              Lunes a Domingo · Editable · Para 4 personas
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <input id="input-semana-label" type="text" placeholder="Ej: Finde del 18 al 20 dic"
+            <input id="input-semana-label" type="text" placeholder="Ej: Semana del 21 al 27 dic"
               class="px-3 py-1.5 rounded-xl border border-[#e7e0d5] bg-white text-sm text-[#2d5a4c] font-bold focus:outline-none focus:ring-2 focus:ring-[#5170ff]/40 w-56" />
             <button id="btn-editar-menu" type="button"
               class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#5170ff] hover:opacity-90 text-white text-sm font-bold transition cursor-pointer">
@@ -198,10 +181,10 @@
           </div>
         </div>
 
-        <div id="contenedor-menu-semanal" class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        <div id="contenedor-menu-semanal" class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </section>
 
-      <!-- Lista del súper / Compras -->
+      <!-- Lista del súper -->
       <section class="bg-white rounded-3xl shadow-sm border border-[#e7e0d5] overflow-hidden">
         <div class="px-5 py-4 border-b border-[#efeae0] bg-[#fdfbf7] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
@@ -235,6 +218,11 @@
         </form>
 
         <div id="contenedor-lista-compras" class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+        <div class="mx-4 sm:mx-5 mb-5 p-4 rounded-2xl bg-[#faf7f2] border border-[#e7e0d5] text-xs sm:text-sm text-[#2d5a4c] space-y-1.5">
+          <p><strong class="font-bold text-[#5170ff]">Ya en casa (revisar):</strong> Aceite, sal, pimienta, orégano, ají molido, pimentón y mostaza.</p>
+          <p><strong class="font-bold text-[#ff66c4]">Tip para el calor:</strong> Comprá al principio de la semana lo que aguanta (papas, cebollas, almacén, congelados) y reponé a mitad de semana carnes, lechuga y tomates. Alcanza con 1 caja de puré de tomate.</p>
+        </div>
       </section>
     </div>
 
@@ -262,26 +250,22 @@
     </div>
   </div>
 
-  <!-- Toast de notificación -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-[#2d5a4c] text-white text-sm font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
 
   <script>
-    // =========================================================
-    // 1. CONFIGURACIÓN Y DATOS DEL CRONOGRAMA (DICIEMBRE 2026)
-    // =========================================================
     const PERSONAS = ["Fernando", "Mariel", "Josefina", "Malena"];
 
     const ESTILOS_PERSONA = {
-      Fernando: { bg: "bg-[#5170ff]/10", text: "text-[#5170ff]", border: "border-[#5170ff]/30", dot: "bg-[#5170ff]", bar: "bg-[#5170ff]", activeBtn: "bg-[#5170ff] text-white border-[#5170ff]" },
-      Mariel:   { bg: "bg-[#ff66c4]/10", text: "text-[#ff66c4]", border: "border-[#ff66c4]/30", dot: "bg-[#ff66c4]", bar: "bg-[#ff66c4]", activeBtn: "bg-[#ff66c4] text-white border-[#ff66c4]" },
-      Josefina: { bg: "bg-[#2d5a4c]/10", text: "text-[#2d5a4c]", border: "border-[#2d5a4c]/30", dot: "bg-[#2d5a4c]", bar: "bg-[#2d5a4c]", activeBtn: "bg-[#2d5a4c] text-white border-[#2d5a4c]" },
-      Malena:   { bg: "bg-[#5170ff]/5",  text: "text-[#2d5a4c]", border: "border-[#ff66c4]/40", dot: "bg-[#ff66c4]", bar: "bg-[#ff66c4]", activeBtn: "bg-[#2d5a4c] text-white border-[#2d5a4c]" }
+      Fernando: { bg: "bg-[#5170ff]/10", text: "text-[#5170ff]", border: "border-[#5170ff]/30", dot: "bg-[#5170ff]", activeBtn: "bg-[#5170ff] text-white border-[#5170ff]" },
+      Mariel:   { bg: "bg-[#ff66c4]/10", text: "text-[#ff66c4]", border: "border-[#ff66c4]/30", dot: "bg-[#ff66c4]", activeBtn: "bg-[#ff66c4] text-white border-[#ff66c4]" },
+      Josefina: { bg: "bg-[#2d5a4c]/10", text: "text-[#2d5a4c]", border: "border-[#2d5a4c]/30", dot: "bg-[#2d5a4c]", activeBtn: "bg-[#2d5a4c] text-white border-[#2d5a4c]" },
+      Malena:   { bg: "bg-[#5170ff]/5",  text: "text-[#2d5a4c]", border: "border-[#ff66c4]/40", dot: "bg-[#ff66c4]", activeBtn: "bg-[#2d5a4c] text-white border-[#2d5a4c]" }
     };
 
     const DIAS_SEMANA = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
 
     const AUTOS_FIJOS = {
-      "2026-12-27": "Fernando + Mariel (27/28 dic)"
+      "2026-12-26": "Josefina + Malena"
     };
 
     const FIESTAS = {
@@ -292,8 +276,8 @@
 
     function generarCronogramaDiciembre() {
       const lista = [];
-      const inicio = new Date(2026, 11, 18); // 18 dic 2026
-      const fin = new Date(2026, 11, 31);    // 31 dic 2026
+      const inicio = new Date(2026, 11, 18);
+      const fin = new Date(2026, 11, 31);
       let i = 0;
 
       for (let d = new Date(inicio); d <= fin; d.setDate(d.getDate() + 1)) {
@@ -320,24 +304,43 @@
 
     const CRONOGRAMA = generarCronogramaDiciembre();
 
-    // Menú editable de 3 días (Viernes, Sábado, Domingo)
-    const DIAS_MENU = ["Viernes", "Sábado", "Domingo"];
+    const DIAS_MENU = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
 
     const MENU_INICIAL = {
+      Lunes: {
+        almuerzo: "Milanesas de pollo al horno con puré de papas",
+        cena: "Tarta de jamón y queso con ensalada",
+        notas: "Para 4 personas"
+      },
+      Martes: {
+        almuerzo: "Bife a la plancha con ensalada de lechuga y tomate",
+        cena: "Omelette de jamón y queso con ensalada",
+        notas: ""
+      },
+      Miércoles: {
+        almuerzo: "Muslos de pollo al horno con papas y cebolla",
+        cena: "Pizzetas (prepizzas con salsa, muzzarella y tomate)",
+        notas: ""
+      },
+      Jueves: {
+        almuerzo: "Ensalada de arroz con atún, huevo y tomate",
+        cena: "Hamburguesas caseras con ensalada",
+        notas: ""
+      },
       Viernes: {
-        almuerzo: "Ensalada completa (arroz o lentejas, huevo, tomate, choclo y atún/pollo)",
-        cena: "Revuelto de verduras tipo wok",
-        notas: "Sumar semillas o maní si sobra arroz o verduras."
+        almuerzo: "Tarta de verduras (zapallitos, cebolla y morrón) con ensalada",
+        cena: "Empanadas de carne (compradas)",
+        notas: ""
       },
       Sábado: {
-        almuerzo: "Sándwiches",
-        cena: "Carne al horno con papas rústicas",
-        notas: "Guardar sobras de carne o papas para resolver rápido."
+        almuerzo: "Wraps de carne y vegetales",
+        cena: "Wok de pollo y verduras con arroz",
+        notas: ""
       },
       Domingo: {
-        almuerzo: "Pollo al horno (con papas/zanahorias o ensalada)",
-        cena: "Wraps",
-        notas: "Ideales con pollo desmenuzado o vegetales salteados."
+        almuerzo: "Bife a la plancha con ensalada fresca de papa y huevo",
+        cena: "Tostados de jamón y queso con ensalada",
+        notas: ""
       }
     };
 
@@ -350,28 +353,42 @@
     ];
 
     const COMPRAS_INICIAL = [
-      { id: "c1", cat: "Carnes y fiambres", text: "Carne para horno, 1,6 kg", done: false },
-      { id: "c2", cat: "Carnes y fiambres", text: "Pollo entero o cuartos, 1,8 kg", done: false },
-      { id: "c3", cat: "Carnes y fiambres", text: "Fiambre / jamón, 400 g", done: false },
-      { id: "l1", cat: "Lácteos y huevos", text: "Huevos, 1 docena", done: false },
-      { id: "l2", cat: "Lácteos y huevos", text: "Queso untable o en fetas", done: false },
-      { id: "v1", cat: "Verduras y frutas", text: "Papas, 2,5 kg", done: false },
-      { id: "v2", cat: "Verduras y frutas", text: "Tomates, 1,5 kg", done: false },
-      { id: "v3", cat: "Verduras y frutas", text: "Lechuga o rúcula, 2 plantas", done: false },
-      { id: "v4", cat: "Verduras y frutas", text: "Zanahorias, morrón y cebolla", done: false },
-      { id: "v5", cat: "Verduras y frutas", text: "Zucchini o zapallitos, 1 kg", done: false },
-      { id: "a1", cat: "Almacén", text: "Arroz o lentejas, 1 kg", done: false },
-      { id: "a2", cat: "Almacén", text: "Pan para sándwiches, 1 paquete", done: false },
-      { id: "a3", cat: "Almacén", text: "Tortillas / wraps, 1 paquete", done: false },
-      { id: "a4", cat: "Almacén", text: "Atún en lata, 2", done: false },
-      { id: "f1", cat: "Congelados / hechos", text: "Choclo congelado o en lata", done: false }
+      { id: "c1", cat: "Carnes y fiambres", text: "Bife (cuadril), 1,6 kg", done: false },
+      { id: "c2", cat: "Carnes y fiambres", text: "Suprema de pollo, 1,5 kg", done: false },
+      { id: "c3", cat: "Carnes y fiambres", text: "Muslos de pollo, 8 piezas (1,5 kg)", done: false },
+      { id: "c4", cat: "Carnes y fiambres", text: "Carne picada, 1,4 kg", done: false },
+      { id: "c5", cat: "Carnes y fiambres", text: "Jamón cocido, 500 g", done: false },
+      { id: "l1", cat: "Lácteos y huevos", text: "Huevos, 2 docenas", done: false },
+      { id: "l2", cat: "Lácteos y huevos", text: "Muzzarella, 800 g", done: false },
+      { id: "l3", cat: "Lácteos y huevos", text: "Queso rallado, 150 g", done: false },
+      { id: "l4", cat: "Lácteos y huevos", text: "Crema de leche, 200 ml", done: false },
+      { id: "l5", cat: "Lácteos y huevos", text: "Leche, 1 litro", done: false },
+      { id: "l6", cat: "Lácteos y huevos", text: "Manteca, 100 g", done: false },
+      { id: "v1", cat: "Verduras y frutas", text: "Papas, 3 kg", done: false },
+      { id: "v2", cat: "Verduras y frutas", text: "Cebollas, 1,5 kg", done: false },
+      { id: "v3", cat: "Verduras y frutas", text: "Tomates, 2 kg", done: false },
+      { id: "v4", cat: "Verduras y frutas", text: "Lechuga, 3 plantas", done: false },
+      { id: "v5", cat: "Verduras y frutas", text: "Zanahorias, 1 kg", done: false },
+      { id: "v6", cat: "Verduras y frutas", text: "Zapallitos, 1 kg", done: false },
+      { id: "v7", cat: "Verduras y frutas", text: "Morrones rojos, 4", done: false },
+      { id: "v8", cat: "Verduras y frutas", text: "Ajo, 1 cabeza", done: false },
+      { id: "v9", cat: "Verduras y frutas", text: "Limones, 3", done: false },
+      { id: "v10", cat: "Verduras y frutas", text: "Perejil, 1 atado", done: false },
+      { id: "a1", cat: "Almacén", text: "Arroz, 1 kg", done: false },
+      { id: "a2", cat: "Almacén", text: "Puré de tomate, 1 caja", done: false },
+      { id: "a3", cat: "Almacén", text: "Atún en lata, 3", done: false },
+      { id: "a4", cat: "Almacén", text: "Pan rallado, 300 g", done: false },
+      { id: "a5", cat: "Almacén", text: "Salsa de soja, 1 botella chica", done: false },
+      { id: "a6", cat: "Almacén", text: "Mayonesa, 1 pote chico", done: false },
+      { id: "a7", cat: "Almacén", text: "Tapas de tarta, 2 paquetes", done: false },
+      { id: "a8", cat: "Almacén", text: "Prepizzas, 3", done: false },
+      { id: "a9", cat: "Almacén", text: "Pan lactal, 1 paquete", done: false },
+      { id: "a10", cat: "Almacén", text: "Tortillas de wrap, 1 paquete", done: false },
+      { id: "f1", cat: "Congelados / hechos", text: "Empanadas de carne, 12", done: false }
     ];
 
-    // =========================================================
-    // 2. ESTADO Y PERSISTENCIA EN LOCALSTORAGE
-    // =========================================================
     const LS_CHECKS_KEY = "planner_hogar_dic26_checks_v1";
-    const LS_COMIDAS_KEY = "planner_hogar_dic26_comidas_v1";
+    const LS_COMIDAS_KEY = "planner_hogar_dic26_comidas_v2";
 
     let state = {
       mainTab: "tareas",
@@ -379,34 +396,27 @@
       vistaCompacta: false,
       editandoMenu: false,
       checks: {},
-      semanaLabel: "Finde del 18 al 20 dic",
+      semanaLabel: "Semana del 21 al 27 dic",
       menuSemanal: JSON.parse(JSON.stringify(MENU_INICIAL)),
       listaCompras: JSON.parse(JSON.stringify(COMPRAS_INICIAL))
     };
 
     function cargarLocal() {
       try {
-        const guardadoChecks = localStorage.getItem(LS_CHECKS_KEY);
-        if (guardadoChecks) state.checks = JSON.parse(guardadoChecks);
-
-        const guardadoComidas = localStorage.getItem(LS_COMIDAS_KEY);
-        if (guardadoComidas) {
-          const parsed = JSON.parse(guardadoComidas);
+        const g = localStorage.getItem(LS_CHECKS_KEY);
+        if (g) state.checks = JSON.parse(g);
+        const c = localStorage.getItem(LS_COMIDAS_KEY);
+        if (c) {
+          const parsed = JSON.parse(c);
           if (parsed.semanaLabel) state.semanaLabel = parsed.semanaLabel;
           if (parsed.menuSemanal) state.menuSemanal = parsed.menuSemanal;
           if (Array.isArray(parsed.listaCompras)) state.listaCompras = parsed.listaCompras;
         }
-      } catch (err) {
-        console.warn("No se pudo leer localStorage:", err);
-      }
+      } catch (e) {}
     }
 
     function guardarChecks() {
-      try {
-        localStorage.setItem(LS_CHECKS_KEY, JSON.stringify(state.checks));
-      } catch (err) {
-        console.warn("No se pudo guardar en localStorage:", err);
-      }
+      try { localStorage.setItem(LS_CHECKS_KEY, JSON.stringify(state.checks)); } catch (e) {}
     }
 
     function guardarComidas() {
@@ -416,14 +426,9 @@
           menuSemanal: state.menuSemanal,
           listaCompras: state.listaCompras
         }));
-      } catch (err) {
-        console.warn("No se pudo guardar el plan de comidas:", err);
-      }
+      } catch (e) {}
     }
 
-    // =========================================================
-    // 3. UTILIDADES Y RENDERIZADO
-    // =========================================================
     let toastTimer = null;
     function mostrarToast(msg) {
       const el = document.getElementById("toast");
@@ -433,20 +438,22 @@
       toastTimer = setTimeout(() => el.classList.add("opacity-0"), 2200);
     }
 
+    function esHoy(id) {
+      const hoy = new Date();
+      return id === `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}-${String(hoy.getDate()).padStart(2, "0")}`;
+    }
+
+    function obtenerFechaClaveHoy() {
+      const hoy = new Date();
+      return `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}-${String(hoy.getDate()).padStart(2, "0")}`;
+    }
+
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
-    }
-
-    function esHoy(id) {
-      const hoy = new Date();
-      const yyyy = hoy.getFullYear();
-      const mm = String(hoy.getMonth() + 1).padStart(2, "0");
-      const dd = String(hoy.getDate()).padStart(2, "0");
-      return id === `${yyyy}-${mm}-${dd}`;
     }
 
     function renderBotonesFiltros() {
@@ -464,7 +471,6 @@
           }`;
         }
       });
-
       document.getElementById("txt-compacto").textContent = state.vistaCompacta ? "Vista cómoda" : "Vista compacta";
     }
 
@@ -505,7 +511,6 @@
       document.getElementById("progreso-texto").textContent = `${hechas} / ${total} tareas completadas (${pct}%)`;
       document.getElementById("progreso-barra").style.width = `${pct}%`;
 
-      // Tarjetas resumen por persona interactivas con barra de progreso integrada
       const cont = document.getElementById("resumen-personas");
       cont.innerHTML = PERSONAS.map(p => {
         const st = ESTILOS_PERSONA[p];
@@ -513,9 +518,7 @@
         const pctPersona = info.total > 0 ? Math.round((info.hechas / info.total) * 100) : 0;
         const seleccionada = state.personaFiltro === p;
         const dimmed = state.personaFiltro !== "Todas" && !seleccionada ? "opacity-45" : "";
-        const ring = seleccionada
-          ? "ring-2 ring-[#2d5a4c] ring-offset-1 shadow-sm scale-[1.01]"
-          : "hover:brightness-95";
+        const ring = seleccionada ? "ring-2 ring-[#2d5a4c] ring-offset-1 shadow-sm scale-[1.01]" : "hover:brightness-95";
 
         return `
           <button
@@ -568,9 +571,8 @@
               }
               ${resaltada ? "" : "opacity-25"}
             "
-            title="${hecha ? "Marcar como pendiente" : "Marcar como hecha"}"
           >
-            <span class="w-4.5 h-4.5 min-w-[18px] min-h-[18px] rounded-md border flex items-center justify-center text-[11px] font-bold transition
+            <span class="min-w-[18px] min-h-[18px] rounded-md border flex items-center justify-center text-[11px] font-bold transition
               ${hecha ? "bg-[#2d5a4c] border-[#2d5a4c] text-white check-pop" : "bg-white border-stone-300 text-transparent"}">
               ✓
             </span>
@@ -659,12 +661,8 @@
 
     function renderMenuSemanal() {
       const inputSemana = document.getElementById("input-semana-label");
-      if (document.activeElement !== inputSemana) {
-        inputSemana.value = state.semanaLabel || "";
-      }
-      document.getElementById("txt-editar-menu").textContent = state.editandoMenu
-        ? "Guardar menú"
-        : "Editar menú";
+      if (document.activeElement !== inputSemana) inputSemana.value = state.semanaLabel || "";
+      document.getElementById("txt-editar-menu").textContent = state.editandoMenu ? "Guardar menú" : "Editar menú";
 
       const cont = document.getElementById("contenedor-menu-semanal");
       cont.innerHTML = DIAS_MENU.map(dia => {
@@ -676,17 +674,17 @@
               <div>
                 <label class="text-[11px] font-bold uppercase tracking-wider text-[#5170ff] block mb-1">Almuerzo</label>
                 <textarea data-dia="${dia}" data-campo="almuerzo" rows="2"
-                  class="menu-input w-full rounded-xl border border-[#e7e0d5] bg-white px-2.5 py-1.5 text-sm text-[#2d5a4c] focus:outline-none focus:ring-2 focus:ring-[#5170ff]/40">${escapeHtml(info.almuerzo)}</textarea>
+                  class="menu-input w-full rounded-xl border border-[#e7e0d5] bg-white px-2.5 py-1.5 text-sm text-[#2d5a4c]">${escapeHtml(info.almuerzo)}</textarea>
               </div>
               <div>
                 <label class="text-[11px] font-bold uppercase tracking-wider text-[#ff66c4] block mb-1">Cena</label>
                 <textarea data-dia="${dia}" data-campo="cena" rows="2"
-                  class="menu-input w-full rounded-xl border border-[#e7e0d5] bg-white px-2.5 py-1.5 text-sm text-[#2d5a4c] focus:outline-none focus:ring-2 focus:ring-[#ff66c4]/40">${escapeHtml(info.cena)}</textarea>
+                  class="menu-input w-full rounded-xl border border-[#e7e0d5] bg-white px-2.5 py-1.5 text-sm text-[#2d5a4c]">${escapeHtml(info.cena)}</textarea>
               </div>
               <div>
                 <label class="text-[11px] font-bold uppercase tracking-wider text-[#2d5a4c] block mb-1">Notas</label>
                 <input type="text" data-dia="${dia}" data-campo="notas" value="${escapeHtml(info.notas)}"
-                  class="menu-input w-full rounded-xl border border-[#e7e0d5] bg-white px-2.5 py-1.5 text-xs text-[#2d5a4c] focus:outline-none focus:ring-2 focus:ring-[#2d5a4c]/30" />
+                  class="menu-input w-full rounded-xl border border-[#e7e0d5] bg-white px-2.5 py-1.5 text-xs text-[#2d5a4c]" />
               </div>
             </div>
           `;
@@ -702,11 +700,7 @@
               <span class="text-[11px] font-bold uppercase tracking-wider text-[#ff66c4] block">Cena</span>
               <p class="text-sm font-normal text-[#2d5a4c] mt-0.5">${escapeHtml(info.cena) || "—"}</p>
             </div>
-            ${info.notas ? `
-              <div class="mt-auto pt-2 border-t border-[#efeae0] text-xs text-[#2d5a4c]/80">
-                <strong class="font-bold text-[#2d5a4c]">Nota:</strong> ${escapeHtml(info.notas)}
-              </div>
-            ` : ""}
+            ${info.notas ? `<div class="mt-auto pt-2 border-t border-[#efeae0] text-xs text-[#2d5a4c]/80"><strong class="font-bold text-[#2d5a4c]">Nota:</strong> ${escapeHtml(info.notas)}</div>` : ""}
           </div>
         `;
       }).join("");
@@ -715,8 +709,7 @@
     function renderListaCompras() {
       const total = state.listaCompras.length;
       const hechas = state.listaCompras.filter(i => i.done).length;
-      document.getElementById("progreso-compras").textContent =
-        `${hechas} / ${total} comprados · Tildá lo que ya compraste`;
+      document.getElementById("progreso-compras").textContent = `${hechas} / ${total} comprados · Tildá lo que ya compraste`;
 
       const cont = document.getElementById("contenedor-lista-compras");
       cont.innerHTML = CATEGORIAS_COMPRAS.map(cat => {
@@ -727,17 +720,11 @@
                 <button type="button" data-compra-id="${item.id}"
                   class="btn-compra-check flex-1 flex items-center gap-2 text-left rounded-lg px-2 py-1.5 hover:bg-white transition cursor-pointer">
                   <span class="min-w-[18px] min-h-[18px] rounded-md border flex items-center justify-center text-[11px] font-bold transition
-                    ${item.done ? "bg-[#2d5a4c] border-[#2d5a4c] text-white check-pop" : "bg-white border-stone-300 text-transparent"}">
-                    ✓
-                  </span>
-                  <span class="text-sm ${item.done ? "line-through text-[#2d5a4c]/45" : "text-[#2d5a4c] font-normal"}">
-                    ${escapeHtml(item.text)}
-                  </span>
+                    ${item.done ? "bg-[#2d5a4c] border-[#2d5a4c] text-white check-pop" : "bg-white border-stone-300 text-transparent"}">✓</span>
+                  <span class="text-sm ${item.done ? "line-through text-[#2d5a4c]/45" : "text-[#2d5a4c] font-normal"}">${escapeHtml(item.text)}</span>
                 </button>
                 <button type="button" data-del-compra="${item.id}" title="Eliminar"
-                  class="btn-del-compra text-xs font-bold text-[#ff66c4] hover:bg-[#ff66c4]/10 rounded-lg px-2 py-1 opacity-70 hover:opacity-100 transition cursor-pointer">
-                  ✕
-                </button>
+                  class="btn-del-compra text-xs font-bold text-[#ff66c4] hover:bg-[#ff66c4]/10 rounded-lg px-2 py-1 opacity-70 hover:opacity-100 transition cursor-pointer">✕</button>
               </li>
             `).join("")
           : `<li class="text-xs text-[#2d5a4c]/50 px-2 py-1">Sin ítems en esta categoría</li>`;
@@ -802,9 +789,6 @@
       });
     }
 
-    // =========================================================
-    // 4. EVENTOS DE INTERFAZ
-    // =========================================================
     document.querySelectorAll(".main-tab").forEach(btn => {
       btn.addEventListener("click", () => {
         state.mainTab = btn.dataset.mainTab;
@@ -813,7 +797,7 @@
     });
 
     document.getElementById("input-semana-label").addEventListener("change", (e) => {
-      state.semanaLabel = e.target.value.trim() || "Finde del 18 al 20 dic";
+      state.semanaLabel = e.target.value.trim() || "Semana del 21 al 27 dic";
       guardarComidas();
       mostrarToast("Nombre guardado.");
     });
@@ -905,9 +889,22 @@
       mostrarToast("Tareas de diciembre reiniciadas.");
     });
 
-    // Inicialización
     cargarLocal();
     render();
+
+    // Re-renderizar si cambia el día mientras la pestaña queda abierta o al volver a enfocarla
+    let fechaActualRenderizada = obtenerFechaClaveHoy();
+    const verificarCambioDeDia = () => {
+      const fechaAhora = obtenerFechaClaveHoy();
+      if (fechaAhora !== fechaActualRenderizada) {
+        fechaActualRenderizada = fechaAhora;
+        render();
+      }
+    };
+    setInterval(verificarCambioDeDia, 60 * 1000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) verificarCambioDeDia();
+    });
   </script>
 </body>
 </html>
